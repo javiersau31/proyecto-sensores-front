@@ -1,0 +1,37 @@
+<div [@fadeSlideIn]>
+
+  <div class="max-w-md mx-auto mt-24 p-10 bg-black rounded-xl shadow-lg border border-cyan-500">
+  <h2 class="text-4xl font-extrabold mb-10 text-center text-cyan-400 drop-shadow-lg">Iniciar Sesión</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-7">
+    <input
+      formControlName="usuario"
+      type="text"
+      placeholder="Usuario"
+      class="bg-black text-cyan-300 placeholder-cyan-600 border border-cyan-600 rounded-lg px-5 py-3 focus:outline-none focus:ring-4 focus:ring-cyan-500 focus:ring-opacity-80 transition duration-300"
+    />
+    <div *ngIf="loginForm.controls['usuario'].invalid && loginForm.controls['usuario'].touched" class="text-cyan-500 text-sm font-semibold">
+      Usuario es requerido
+    </div>
+
+    <input
+      formControlName="contrasena"
+      type="password"
+      placeholder="Contraseña"
+      class="bg-black text-cyan-300 placeholder-cyan-600 border border-cyan-600 rounded-lg px-5 py-3 focus:outline-none focus:ring-4 focus:ring-cyan-500 focus:ring-opacity-80 transition duration-300"
+    />
+    <div *ngIf="loginForm.controls['contrasena'].invalid && loginForm.controls['contrasena'].touched" class="text-cyan-500 text-sm font-semibold">
+      Contraseña es requerida
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="bg-cyan-600 hover:bg-cyan-700 text-black font-semibold py-4 rounded-lg shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition duration-300"
+    >
+      Entrar
+    </button>
+  </form>
+</div>
+
+
+</div>

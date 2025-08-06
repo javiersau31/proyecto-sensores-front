@@ -1,0 +1,154 @@
+<div class="flex gap-2 mb-6">
+  <button
+    (click)="pestaniaActiva = 'listar'"
+    [ngClass]="pestaniaActiva === 'listar' ? 'bg-blue-600' : 'bg-gray-700'"
+    class="text-white px-4 py-2 rounded"
+  >
+    Ver Feeds
+  </button>
+
+  <button
+    (click)="pestaniaActiva = 'crear'"
+    [ngClass]="pestaniaActiva === 'crear' ? 'bg-blue-600' : 'bg-gray-700'"
+    class="text-white px-4 py-2 rounded"
+  >
+    Crear Feed
+  </button>
+</div>
+
+<div *ngIf="pestaniaActiva === 'listar'">
+  
+
+    <div class="p-6 bg-gray-950 text-gray-200 rounded-xl shadow-lg">
+
+  <h2 class="text-2xl font-bold mb-4">Feeds disponibles</h2>
+
+  <div *ngIf="cargando" class="text-blue-400">Cargando feeds...</div>
+
+  <div *ngIf="!cargando && feeds.length > 0" class="overflow-x-auto rounded-lg shadow-inner">
+    <table class="min-w-full bg-gray-900 text-sm text-left rounded-xl">
+      <thead class="bg-blue-800 text-blue-100 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-2">Key</th>
+          <th class="px-4 py-2">Nombre</th>
+          <th class="px-4 py-2">Descripción</th>
+          <th class="px-4 py-2">Último Valor</th>
+          <th class="px-4 py-2">Creado</th>
+          <th class="px-4 py-2">Actualizado</th>
+          <th class="px-4 py-2">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let feed of feeds" class="hover:bg-gray-800 transition duration-200">
+          <td class="px-4 py-2 font-mono text-blue-400">{{ feed.key }}</td>
+
+          <!-- Nombre -->
+          <td class="px-4 py-2">
+            <ng-container *ngIf="editandoKey === feed.key; else mostrarNombre">
+              <input
+                [(ngModel)]="edicion[feed.key].name"
+                class="bg-gray-800 text-white px-2 py-1 rounded w-full"
+              />
+            </ng-container>
+            <ng-template #mostrarNombre>{{ feed.name }}</ng-template>
+          </td>
+
+          <!-- Descripción -->
+          <td class="px-4 py-2">
+            <ng-container *ngIf="editandoKey === feed.key; else mostrarDescripcion">
+              <input
+                [(ngModel)]="edicion[feed.key].description"
+                class="bg-gray-800 text-white px-2 py-1 rounded w-full"
+              />
+            </ng-container>
+            <ng-template #mostrarDescripcion>{{ feed.description }}</ng-template>
+          </td>
+
+          <td class="px-4 py-2">{{ feed.last_value || '-' }}</td>
+          <td class="px-4 py-2">{{ feed.created_at | date: 'short' }}</td>
+          <td class="px-4 py-2">{{ feed.updated_at | date: 'short' }}</td>
+
+          <td class="px-4 py-2 flex gap-2">
+            <ng-container *ngIf="editandoKey === feed.key; else botonesNormales">
+              <button
+                (click)="guardarCambios(feed.key, edicion[feed.key].name, edicion[feed.key].description || '')"
+                class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded"
+              >
+                Guardar
+              </button>
+              <button
+                (click)="cancelarEdicion()"
+                class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1 rounded"
+              >
+                Cancelar
+              </button>
+            </ng-container>
+
+            <ng-template #botonesNormales>
+              <button
+                (click)="editar(feed.key)"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded"
+              >
+                Editar
+              </button>
+              <button
+                (click)="eliminarFeed(feed.key)"
+                class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded"
+              >
+                Eliminar
+              </button>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!cargando && feeds.length === 0" class="text-yellow-300 mt-4">
+    No hay feeds disponibles.
+  </div>
+</div>
+
+</div>
+
+
+<div *ngIf="pestaniaActiva === 'crear'" class="bg-gray-900 p-6 rounded-lg shadow-md">
+  <h3 class="text-lg font-semibold mb-4">Crear nuevo feed</h3>
+
+  <form (ngSubmit)="crearFeed()" #feedForm="ngForm" class="grid gap-4 sm:grid-cols-2">
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="nuevoFeed.name"
+      required
+      placeholder="Nombre del feed"
+      class="bg-gray-800 text-white px-3 py-2 rounded"
+    />
+
+    <input
+      type="text"
+      name="description"
+      [(ngModel)]="nuevoFeed.description"
+      placeholder="Descripción"
+      class="bg-gray-800 text-white px-3 py-2 rounded"
+    />
+
+    <div class="sm:col-span-2 flex gap-2 mt-2">
+      <button
+        type="submit"
+        [disabled]="!feedForm.form.valid"
+        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
+      >
+        Crear
+      </button>
+      <button
+        type="button"
+        (click)="limpiarFormulario()"
+        class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded"
+      >
+        Limpiar
+      </button>
+    </div>
+  </form>
+</div>
+

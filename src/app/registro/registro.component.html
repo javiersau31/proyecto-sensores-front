@@ -1,0 +1,47 @@
+<div [@fadeSlideIn]>
+    <div class="max-w-lg mx-auto mt-20 p-10 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 rounded-2xl shadow-2xl border border-cyan-500">
+  <h2 class="text-3xl font-extrabold mb-8 text-center text-cyan-400 drop-shadow-lg">Crear Cuenta</h2>
+
+  <form [formGroup]="registroForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+
+    <input
+      formControlName="nombre"
+      type="text"
+      placeholder="Nombre completo"
+      class="bg-gray-900 text-cyan-100 placeholder-cyan-500 border border-cyan-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+    />
+    <div *ngIf="registroForm.controls['nombre'].invalid && registroForm.controls['nombre'].touched" class="text-red-500 text-sm">
+      El nombre es obligatorio
+    </div>
+
+    <input
+      formControlName="usuario"
+      type="text"
+      placeholder="Usuario"
+      class="bg-gray-900 text-cyan-100 placeholder-cyan-500 border border-cyan-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+    />
+    <div *ngIf="registroForm.controls['usuario'].invalid && registroForm.controls['usuario'].touched" class="text-red-500 text-sm">
+      El usuario es obligatorio
+    </div>
+
+    <input
+      formControlName="contrasena"
+      type="password"
+      placeholder="Contraseña"
+      class="bg-gray-900 text-cyan-100 placeholder-cyan-500 border border-cyan-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+    />
+    <div *ngIf="registroForm.controls['contrasena'].invalid && registroForm.controls['contrasena'].touched" class="text-red-500 text-sm">
+      La contraseña es obligatoria
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="registroForm.invalid"
+      class="bg-cyan-600 text-white font-bold py-3 rounded-lg shadow-md hover:bg-cyan-500 disabled:opacity-50 transition"
+    >
+      Registrarse
+    </button>
+  </form>
+</div>
+
+</div>
